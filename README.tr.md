@@ -8,7 +8,7 @@
 ![Python](https://img.shields.io/badge/Python-3.9%20·%20yaln%C4%B1z%20standart%20k%C3%BCt%C3%BCphane-3776ab?logo=python&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-FTS5%20+%20vekt%C3%B6r-003b57?logo=sqlite&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-Telegram%20botu-417e38?logo=nodedotjs&logoColor=white)
-![Sınav](https://img.shields.io/badge/s%C4%B1nav-358%20durum-6e9f18)
+![Sınav](https://img.shields.io/badge/s%C4%B1nav-670%20durum-6e9f18)
 
 Kişisel proje · **Designer & Developer** · [English](README.md)
 
@@ -25,12 +25,12 @@ Kişisel proje · **Designer & Developer** · [English](README.md)
 | | |
 |---|---|
 | **Ne** | İşimi ve notlarımı içeri alan, Türkçe arayan ve ilgili bilgileri her Claude Code oturumuna ekleyen bir Obsidian kasası ve komut satırı aracı (`beyin`) |
-| **Girdiler** | Claude Code, Codex ve claude.ai oturumları · proje belgeleri (md, docx, pdf, pptx, xlsx) · WhatsApp dışa aktarımları · Telegram metinleri ve sesli notlar (fotoğraflar saklanıyor, henüz derlenmiyor) |
+| **Girdiler** | Claude Code, Codex ve claude.ai oturumları · proje belgeleri (md, docx, pdf, pptx, xlsx) · WhatsApp dışa aktarımları · Telegram metinleri, sesli notlar ve fotoğraflar |
 | **Çıktılar** | Oturum başında çekirdek bağlam kartı, her istemde ilgili notlar, gece derlenen günlük, kaynaklı cevaplar |
 | **Ölçülen** | İlk 5'te doğru sayfa: anahtar kelime %89,5 · vektör %90,2 · **karma %94,7** · istem kancası p50 / p95 = 509 / 695 ms |
-| **Kod tabanı** | ~14.500 satır Python (yalnız standart kütüphane) · ~1.900 satır Node · 34 komut · 318 Python + 40 Node sınavı · 12 günde 271 commit |
+| **Kod tabanı** | sınavlar dahil ~34.800 satır Python (yalnız standart kütüphane) · ~2.500 satır Node · 45 komut · 630 Python + 40 Node sınavı · iki ayda 533 commit |
 
-<sub>Depodan ve deney defterinden ölçüldü, 17–28 Ekim 2026.</sub>
+<sub>Kod tabanı sayıları 16 Aralık 2026'da depodan ölçüldü; sınav sayısı kayıtlı son tam koşudan, 12 Aralık 2026. Arama sonuçları 21 Ekim 2026 ölçümünden.</sub>
 
 ---
 
@@ -78,12 +78,13 @@ akıl yürütme dizüstünde, ona ihtiyaç duyan oturumun içinde olur.
 
 İçeri alınan malzeme `ham/` klasörüne girer, hiç değiştirilmez ve silinmez. Günlükler, konu sayfaları ve
 çekirdek kart ondan türetilir; kötü bir özet, aslının ne dediğini tahmin ederek değil yeniden üretilerek
-düzeltilir. Türetilmiş sayfadaki her bilgi ham kaynağına bağlanır; bağlantısı olmayan bilgi "desteksiz" sayılır.
+düzeltilir. Türetilmiş sayfalardaki bilgiler kaynağına bağlanır; gece derlemesi konu sayfasına
+kaynak bağlantısı olmadan gelen yeni maddeyi **reddeder**.
 
 ### 2. Kesin işler kodda, yargı modelde
 
 Klasör seçimi, kopya kontrolü, maskeleme, denetim, puanlama ve arama düz Python. Model yalnız sentez
-için — gece özetini yazmak için — kullanılıyor. Böylece hattın çoğu sınanabilir kalıyor (318 Python
+için — gece özetini yazmak için — kullanılıyor. Böylece hattın çoğu sınanabilir kalıyor (630 Python
 sınavı) ve token yalnız değer kattığı yerde harcanıyor.
 
 ### 3. Türkçe için kurulmuş arama

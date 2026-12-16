@@ -8,7 +8,7 @@
 ![Python](https://img.shields.io/badge/Python-3.9%20·%20standard%20library%20only-3776ab?logo=python&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-FTS5%20+%20vectors-003b57?logo=sqlite&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-Telegram%20bot-417e38?logo=nodedotjs&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-358%20cases-6e9f18)
+![Tests](https://img.shields.io/badge/tests-670%20cases-6e9f18)
 
 Personal project · **Designer & Developer** · [Türkçe](README.tr.md)
 
@@ -25,12 +25,12 @@ Personal project · **Designer & Developer** · [Türkçe](README.tr.md)
 | | |
 |---|---|
 | **What it is** | An Obsidian vault plus a command-line tool (`beyin`) that ingests my work and notes, searches them in Turkish, and injects the relevant facts into every Claude Code session |
-| **Inputs** | Claude Code, Codex and claude.ai sessions · project documents (md, docx, pdf, pptx, xlsx) · WhatsApp exports · Telegram text and voice notes (photos are stored, not yet compiled) |
+| **Inputs** | Claude Code, Codex and claude.ai sessions · project documents (md, docx, pdf, pptx, xlsx) · WhatsApp exports · Telegram text, voice notes and photos |
 | **Outputs** | A core context card at session start, relevant notes on every prompt, a nightly compiled daily log, answers with sources |
-| **Measured** | Hit@5: keyword 89.5% · vector 90.2% · **hybrid 94.7%** · prompt hook p50 / p95 = 509 / 695 ms |
-| **Codebase** | ~14,500 lines of Python (standard library only) · ~1,900 lines of Node · 34 CLI commands · 318 Python + 40 Node tests · 271 commits in 12 days |
+| **Measured** (21 Oct 2026) | Hit@5: keyword 89.5% · vector 90.2% · **hybrid 94.7%** · prompt hook p50 / p95 = 509 / 695 ms |
+| **Codebase** | ~34,800 lines of Python, tests included (standard library only) · ~2,500 lines of Node · 45 CLI commands · 630 Python + 40 Node tests · 533 commits in two months |
 
-<sub>Measured from the repository and its experiment log, 17–28 Oct 2026.</sub>
+<sub>Codebase figures measured from the repository on 16 Dec 2026; test count from the last recorded full run, 12 Dec 2026. Search figures come from the 21 Oct 2026 measurement.</sub>
 
 ---
 
@@ -78,14 +78,14 @@ reasoning happens on the laptop, inside the session that needs it.
 
 Ingested material goes into `raw/` and is never changed or deleted. Daily logs, topic pages and the
 core card are derived from it, so a bad summary is fixed by regenerating it — not by guessing what
-the original said. Every fact on a derived page carries a link back to its raw source; a fact without
-one is marked unsupported.
+the original said. Facts on derived pages link back to their source, and the nightly compile
+**rejects** any new item for a topic page that comes without a source link.
 
 ### 2. Deterministic work in code, judgement in the model
 
 Folder choice, duplicate detection, masking, linting, scoring and search are plain Python. The model
 is used only for synthesis — writing the nightly summary. That keeps most of the pipeline testable
-(318 Python tests) and keeps token use where it adds value.
+(630 Python tests) and keeps token use where it adds value.
 
 ### 3. Search built for Turkish
 
