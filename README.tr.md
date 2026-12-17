@@ -8,7 +8,7 @@
 ![Python](https://img.shields.io/badge/Python-3.9%20·%20yaln%C4%B1z%20standart%20k%C3%BCt%C3%BCphane-3776ab?logo=python&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-FTS5%20+%20vekt%C3%B6r-003b57?logo=sqlite&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-Telegram%20botu-417e38?logo=nodedotjs&logoColor=white)
-![Sınav](https://img.shields.io/badge/s%C4%B1nav-670%20durum-6e9f18)
+![Sınav](https://img.shields.io/badge/s%C4%B1nav-683%20durum-6e9f18)
 
 Kişisel proje · **Designer & Developer** · [English](README.md)
 
@@ -27,10 +27,10 @@ Kişisel proje · **Designer & Developer** · [English](README.md)
 | **Ne** | İşimi ve notlarımı içeri alan, Türkçe arayan ve ilgili bilgileri her Claude Code oturumuna ekleyen bir Obsidian kasası ve komut satırı aracı (`beyin`) |
 | **Girdiler** | Claude Code, Codex ve claude.ai oturumları · proje belgeleri (md, docx, pdf, pptx, xlsx) · WhatsApp dışa aktarımları · Telegram metinleri, sesli notlar ve fotoğraflar |
 | **Çıktılar** | Oturum başında çekirdek bağlam kartı, her istemde ilgili notlar, gece derlenen günlük, kaynaklı cevaplar |
-| **Ölçülen** | İlk 5'te doğru sayfa: anahtar kelime %89,5 · vektör %90,2 · **karma %94,7** · istem kancası p50 / p95 = 509 / 695 ms |
-| **Kod tabanı** | sınavlar dahil ~34.800 satır Python (yalnız standart kütüphane) · ~2.500 satır Node · 45 komut · 630 Python + 40 Node sınavı · iki ayda 533 commit |
+| **Ölçülen** (21 Ekim 2026) | Madde düzeyinde, arayıcı başına isabet@5: anahtar kelime %89,5 · vektör %90,2 · **karma %94,7** · istem kancası p50 / p95 = 509 / 695 ms |
+| **Kod tabanı** | sınavlar dahil ~34.800 satır Python (yalnız standart kütüphane) · ~2.500 satır Node · 45 komut · 643 Python + 40 Node sınavı · iki ayda 533 commit |
 
-<sub>Kod tabanı sayıları 16 Aralık 2026'da depodan ölçüldü; sınav sayısı kayıtlı son tam koşudan, 12 Aralık 2026. Arama sonuçları 21 Ekim 2026 ölçümünden.</sub>
+<sub>Kod tabanı sayıları 16 Aralık 2026'da depodan ölçüldü; Python sınav sayısı 17 Aralık 2026'da kaynaktan (sınav fonksiyonu olarak sayıldı), Node sınav sayısı kayıtlı son tam koşudan, 12 Aralık 2026. Arama sonuçları 21 Ekim 2026 ölçümünden.</sub>
 
 ---
 
@@ -78,14 +78,13 @@ akıl yürütme dizüstünde, ona ihtiyaç duyan oturumun içinde olur.
 
 İçeri alınan malzeme `ham/` klasörüne girer, hiç değiştirilmez ve silinmez. Günlükler, konu sayfaları ve
 çekirdek kart ondan türetilir; kötü bir özet, aslının ne dediğini tahmin ederek değil yeniden üretilerek
-düzeltilir. Türetilmiş sayfalardaki bilgiler kaynağına bağlanır; gece derlemesi konu sayfasına
-kaynak bağlantısı olmadan gelen yeni maddeyi **reddeder**.
+düzeltilir. Gece derlemesi bir konu sayfasına yeni madde eklediğinde madde bir ham ya da günlük kayda bağlanmak zorunda; böyle bir bağlantısı olmayan madde **reddediliyor**. Elle yazılmış sayfalar otomatik denetlenmiyor.
 
 ### 2. Kesin işler kodda, yargı modelde
 
 Klasör seçimi, kopya kontrolü, maskeleme, denetim, puanlama ve arama düz Python. Model yalnız sentez
-için — gece özetini yazmak için — kullanılıyor. Böylece hattın çoğu sınanabilir kalıyor (630 Python
-sınavı) ve token yalnız değer kattığı yerde harcanıyor.
+için — gece özetini yazmak için — kullanılıyor. Böylece hattın çoğu sınanabilir kalıyor (643 Python
+sınavı, 17 Aralık 2026 sayımı) ve token yalnız değer kattığı yerde harcanıyor.
 
 ### 3. Türkçe için kurulmuş arama
 
@@ -95,26 +94,25 @@ BM25 ağırlıkları başlıkları ve alt başlıkları öne alıyor; klasör ka
 çarpanlar var. Yerel bir gömme modeli (llama.cpp ile bge-m3) vektör araması ekliyor ve iki sıralama
 Reciprocal Rank Fusion ile birleştiriliyor.
 
-| 189 soruluk ölçüm setinde | Anahtar kelime | Vektör | Karma |
+| 189 soruluk ölçüm setinde, 21 Ekim 2026 | Anahtar kelime | Vektör | Karma |
 |---|---|---|---|
-| İlk 5'te doğru sayfa | %89,5 | %90,2 | **%94,7** |
+| İlk 5'te ilgili madde (madde düzeyi) | %89,5 | %90,2 | **%94,7** |
 
 ### 4. "Kasada yok" demek, uydurmaktan iyidir
 
-Eşleşme zayıfsa cevap *"kasada yeterli kayıt yok"* olur ve en yakın üç not gösterilir — modelin kendi
-hafızasından tamamlama asla yapılmaz. Ölçüm seti tam bunu ölçmek için cevabı kasada **olmayan** sorular
+Arama eşleşmesi zayıfsa `beyin ara` bunu söylüyor (*"kasada yeterli kayıt yok"*) ve en yakın notları listeliyor; istem kancası ise zayıf eşleşmeleri eklemek yerine hiçbir şey eklemiyor. Telegram'daki `/sor` yolunda modele tahmin etmek yerine "Beyinde yok." demesi söyleniyor; bu kural kodla zorlanmıyor, ölçülüyor: 19 Ekim 2026 tabanında cevapsız sorularda doğru ret %100, uydurma oranı %5,6. Ölçüm seti tam bunu ölçmek için cevabı kasada **olmayan** sorular
 ve yanlış öncüle dayanan sorular içeriyor.
 
 ### 5. Ölç, sonra inan
 
-Ölçüm setlerini ayarları hiç görmemiş ayrı bir ajan yazdı: yedi kategoride 189 soru (tek olgu, çok adımlı,
+Ölçüm setlerini ayarları hiç görmemiş ayrı bir ajan yazdı: yedi kategoride 189'ar soruluk iki set (tek olgu, çok adımlı,
 değişen olgu, cevapsız, bütün resim, kasa gerektirmeyen, merkez kavram), üç şüpheci inceleme turunda
 düzeltildi. Her değişiklik taban, sonuç ve kararla birlikte bir deney defterine yazılıyor. İki örnek:
 
 - Karma bağlam, "cevap eklenen bağlamın içinde" oranını ayar setinde %68,8'den %78,3'e çıkardı;
-  **bağımsız** bir sette kazanç sürdü (%66,3 → %73,3) — ayarın aşırı uyum yapmadığının kontrolü.
+  **bağımsız** bir sette kazanç sürdü (%66,3 → %73,3) — ayarın aşırı uyum yapmadığının kontrolü (18–19 Ekim 2026 ölçümü).
 - Bir **hacim sınavı** kasayı maskeli dolgu metinle 10× ve ~16× büyüttü: bağlam doğruluğu %89,4'ten
-  %83,1'e indi — canlıda sürpriz değil, ölçülmüş ve kademeli bir düşüş; sıradaki işi o belirliyor.
+  %83,1'e indi — canlıda sürpriz değil, ölçülmüş ve kademeli bir düşüş; sıradaki işi o belirliyor (22 Ekim 2026 ölçümü).
 
 ### 6. Makineden çıkmadan önce gizlilik
 
