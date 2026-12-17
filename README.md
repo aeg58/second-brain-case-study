@@ -8,7 +8,7 @@
 ![Python](https://img.shields.io/badge/Python-3.9%20·%20standard%20library%20only-3776ab?logo=python&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-FTS5%20+%20vectors-003b57?logo=sqlite&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-Telegram%20bot-417e38?logo=nodedotjs&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-670%20cases-6e9f18)
+![Tests](https://img.shields.io/badge/tests-683%20cases-6e9f18)
 
 Personal project · **Designer & Developer** · [Türkçe](README.tr.md)
 
@@ -27,10 +27,10 @@ Personal project · **Designer & Developer** · [Türkçe](README.tr.md)
 | **What it is** | An Obsidian vault plus a command-line tool (`beyin`) that ingests my work and notes, searches them in Turkish, and injects the relevant facts into every Claude Code session |
 | **Inputs** | Claude Code, Codex and claude.ai sessions · project documents (md, docx, pdf, pptx, xlsx) · WhatsApp exports · Telegram text, voice notes and photos |
 | **Outputs** | A core context card at session start, relevant notes on every prompt, a nightly compiled daily log, answers with sources |
-| **Measured** (21 Oct 2026) | Hit@5: keyword 89.5% · vector 90.2% · **hybrid 94.7%** · prompt hook p50 / p95 = 509 / 695 ms |
-| **Codebase** | ~34,800 lines of Python, tests included (standard library only) · ~2,500 lines of Node · 45 CLI commands · 630 Python + 40 Node tests · 533 commits in two months |
+| **Measured** (21 Oct 2026) | Item-level hit@5 per retriever: keyword 89.5% · vector 90.2% · **hybrid 94.7%** · prompt hook p50 / p95 = 509 / 695 ms |
+| **Codebase** | ~34,800 lines of Python, tests included (standard library only) · ~2,500 lines of Node · 45 CLI commands · 643 Python + 40 Node tests · 533 commits in two months |
 
-<sub>Codebase figures measured from the repository on 16 Dec 2026; test count from the last recorded full run, 12 Dec 2026. Search figures come from the 21 Oct 2026 measurement.</sub>
+<sub>Codebase figures measured from the repository on 16 Dec 2026; Python test count from the source on 17 Dec 2026 (test functions counted), Node test count from the last recorded full run, 12 Dec 2026. Search figures come from the 21 Oct 2026 measurement.</sub>
 
 ---
 
@@ -78,14 +78,13 @@ reasoning happens on the laptop, inside the session that needs it.
 
 Ingested material goes into `raw/` and is never changed or deleted. Daily logs, topic pages and the
 core card are derived from it, so a bad summary is fixed by regenerating it — not by guessing what
-the original said. Facts on derived pages link back to their source, and the nightly compile
-**rejects** any new item for a topic page that comes without a source link.
+the original said. When the nightly compile adds a new item to a topic page, the item must link to a raw or daily record; an item without such a link is **rejected**. Pages written by hand are not checked automatically.
 
 ### 2. Deterministic work in code, judgement in the model
 
 Folder choice, duplicate detection, masking, linting, scoring and search are plain Python. The model
 is used only for synthesis — writing the nightly summary. That keeps most of the pipeline testable
-(630 Python tests) and keeps token use where it adds value.
+(643 Python tests, counted 17 Dec 2026) and keeps token use where it adds value.
 
 ### 3. Search built for Turkish
 
@@ -95,27 +94,26 @@ BM25 weights favour titles and headings, with multipliers for folder layer, back
 A local embedding model (bge-m3 via llama.cpp) adds vector search, and the two rankings are merged
 with Reciprocal Rank Fusion.
 
-| On the 189-question evaluation set | Keyword | Vector | Hybrid |
+| On the 189-question evaluation set, 21 Oct 2026 | Keyword | Vector | Hybrid |
 |---|---|---|---|
-| Correct page in the top 5 | 89.5% | 90.2% | **94.7%** |
+| Relevant item in the top 5 (item level) | 89.5% | 90.2% | **94.7%** |
 
 ### 4. Saying "not in the vault" beats inventing
 
-If the match is weak the answer is *"not enough in the vault"*, with the three nearest notes — never
-a fill-in from the model's own memory. The evaluation set deliberately includes questions whose answer
+When a search match is weak, `beyin ara` says so (*"not enough in the vault"*) and lists the nearest notes, and the prompt hook adds nothing rather than weak matches. In the Telegram `/sor` path the model is instructed to answer "not in the vault" instead of guessing; that rule is measured, not enforced in code: on the 19 Oct 2026 baseline it refused correctly on 100% of the unanswerable questions, with a 5.6% fabrication rate. The evaluation set deliberately includes questions whose answer
 is **not** in the vault, and questions built on a false premise, to measure exactly this.
 
 ### 5. Measure, then believe
 
-A separate agent that never saw the tuning wrote the evaluation sets: 189 questions in seven categories
+A separate agent that never saw the tuning wrote the evaluation sets: two 189-question sets in seven categories
 (single fact, multi-step, changed fact, unanswerable, big picture, no-vault-needed, central concept),
 corrected over three sceptical review rounds. Every change is logged in an experiment log with the
 baseline, the result and the decision. Two examples:
 
 - Hybrid context raised "answer present in the injected context" from 68.8% to 78.3% on the tuning set;
-  on an **independent** set the gain held (66.3% → 73.3%) — the check that the tuning did not overfit.
+  on an **independent** set the gain held (66.3% → 73.3%) — the check that the tuning did not overfit (measured 18–19 Oct 2026).
 - A **volume test** grew the vault 10× and ~16× with masked filler: context accuracy fell from 89.4%
-  to 83.1% — a measured, gradual decline that sets the next work item, not a surprise in production.
+  to 83.1% — a measured, gradual decline that sets the next work item, not a surprise in production (measured 22 Oct 2026).
 
 ### 6. Privacy before anything leaves the machine
 
